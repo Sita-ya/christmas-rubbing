@@ -18,3 +18,9 @@ html, body { margin: 0; height: 100%; background: #111820; overflow: hidden; }
   #bar, #count, #notes, #help { display: none !important; }
   @page { size: 1920px 1080px; margin: 0; }
 }
+.nav { position: fixed; top: 50%; transform: translateY(-50%); width: 64px; height: 64px; border-radius: 32px; border: none; background: rgba(17, 24, 32, 0.55); color: #FBF6EC; cursor: pointer; z-index: 7; display: flex; align-items: center; justify-content: center; padding: 0; opacity: 0.6; transition: opacity 0.2s, background 0.2s; }
+.nav:hover, .nav:focus-visible { opacity: 1; background: rgba(17, 24, 32, 0.9); outline: none; }
+.nav svg { width: 32px; height: 32px; }
+#prev { left: 16px; }
+#next { right: 16px; }
+@media print { .nav { display: none !important; } }

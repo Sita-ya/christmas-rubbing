@@ -77,6 +77,9 @@
     }
   });
 
+  document.getElementById('prev').addEventListener('click', function (e) { e.stopPropagation(); prev(); });
+  document.getElementById('next').addEventListener('click', function (e) { e.stopPropagation(); next(); });
+
   document.getElementById('stage').addEventListener('click', function (e) {
     if (e.clientX < window.innerWidth * 0.25) prev(); else next();
   });

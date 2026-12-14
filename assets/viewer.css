@@ -24,3 +24,9 @@ html, body { margin: 0; height: 100%; background: #111820; overflow: hidden; }
 #prev { left: 16px; }
 #next { right: 16px; }
 @media print { .nav { display: none !important; } }
+
+section img, section svg { cursor: zoom-in; }
+#zoom { position: fixed; inset: 0; z-index: 9999; background: rgba(15,20,28,.88); display: none; align-items: center; justify-content: center; cursor: zoom-out; }
+#zoom.show { display: flex; }
+#zoom img { width: 92vw; height: 90vh; object-fit: contain; }
+#zoom svg { width: min(86vw, 86vh); height: min(86vw, 86vh); background: #FBF6EC; border-radius: 16px; padding: 3vh; box-sizing: border-box; }

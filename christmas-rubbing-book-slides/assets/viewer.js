@@ -6,6 +6,12 @@
   var notes = document.getElementById('notes');
   var help = document.getElementById('help');
   var current = 0;
+  // <x-embed> slides are built into <iframe data-src>; they run only on the active slide.
+  function embeds(n, on) {
+    Array.prototype.slice.call(slides[n].querySelectorAll('iframe[data-src]')).forEach(function (f) {
+      f.srcdoc = on ? f.dataset.src : '';
+    });
+  }
   var step = 0;
 
   // Group each slide's fragments into click steps (same data-fragment-index = same click).
@@ -47,8 +53,10 @@
   function show(n, atEnd) {
     if (n < 0 || n >= slides.length) return;
     slides[current].classList.remove('active');
+    embeds(current, false);
     current = n;
     slides[current].classList.add('active');
+    embeds(current, true);
     step = atEnd ? stepsOf(slides[current]).length : 0;
     paint();
     if (history.replaceState) history.replaceState(null, '', '#slide-' + (current + 1));
@@ -101,6 +109,7 @@
   slides.forEach(function (s) { s.classList.remove('active'); });
   current = start;
   slides[current].classList.add('active');
+  embeds(current, true);
   fit();
   paint();
 })();

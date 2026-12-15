@@ -1,0 +1,32 @@
+html, body { margin: 0; height: 100%; background: #111820; overflow: hidden; }
+#stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+#deck { position: relative; width: 1920px; height: 1080px; transform-origin: center center; flex-shrink: 0; }
+#deck > section { position: absolute; inset: 0; width: 1920px; height: 1080px; display: none !important; overflow: hidden; }
+#deck > section.active { display: flex !important; }
+#deck > section aside { display: none; }
+#bar { position: fixed; left: 0; bottom: 0; height: 6px; background: #B3261E; transition: width 0.3s; z-index: 5; }
+#count { position: fixed; right: 16px; bottom: 14px; font: 500 14px 'Noto Sans TC', sans-serif; color: #C9D1DB; background: rgba(17, 24, 32, 0.7); padding: 4px 10px; border-radius: 8px; z-index: 5; }
+#notes { position: fixed; left: 16px; right: 16px; bottom: 20px; max-height: 32vh; overflow: auto; background: rgba(17, 24, 32, 0.92); color: #F1F4F7; font: 400 20px/1.6 'Noto Sans TC', sans-serif; padding: 16px 20px; border-radius: 12px; display: none; z-index: 6; white-space: pre-wrap; }
+#notes.show { display: block; }
+#help { position: fixed; left: 16px; top: 14px; font: 400 13px 'Noto Sans TC', sans-serif; color: #8A94A3; z-index: 5; }
+@media print {
+  html, body { overflow: visible; background: #FFFFFF; height: auto; }
+  #stage { position: static; display: block; }
+  #deck { transform: none !important; width: auto; height: auto; }
+  #deck > section { position: relative; display: flex !important; page-break-after: always; break-after: page; }
+  #deck .fragment { opacity: 1 !important; transform: none !important; }
+  #bar, #count, #notes, #help { display: none !important; }
+  @page { size: 1920px 1080px; margin: 0; }
+}
+.nav { position: fixed; top: 50%; transform: translateY(-50%); width: 64px; height: 64px; border-radius: 32px; border: none; background: rgba(17, 24, 32, 0.55); color: #FBF6EC; cursor: pointer; z-index: 7; display: flex; align-items: center; justify-content: center; padding: 0; opacity: 0.6; transition: opacity 0.2s, background 0.2s; }
+.nav:hover, .nav:focus-visible { opacity: 1; background: rgba(17, 24, 32, 0.9); outline: none; }
+.nav svg { width: 32px; height: 32px; }
+#prev { left: 16px; }
+#next { right: 16px; }
+@media print { .nav { display: none !important; } }
+
+section img, section svg { cursor: zoom-in; }
+#zoom { position: fixed; inset: 0; z-index: 9999; background: rgba(15,20,28,.88); display: none; align-items: center; justify-content: center; cursor: zoom-out; }
+#zoom.show { display: flex; }
+#zoom img { width: 92vw; height: 90vh; object-fit: contain; }
+#zoom svg { width: min(86vw, 86vh); height: min(86vw, 86vh); background: #FBF6EC; border-radius: 16px; padding: 3vh; box-sizing: border-box; }

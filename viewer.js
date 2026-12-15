@@ -88,6 +88,21 @@
   document.getElementById('prev').addEventListener('click', function (e) { e.stopPropagation(); prev(); });
   document.getElementById('next').addEventListener('click', function (e) { e.stopPropagation(); next(); });
 
+  // img-fallback：圖片放錯資料夾時（assets/img ↔ img），自動改到另一個位置找
+  document.addEventListener('error', function (e) {
+    var el = e.target;
+    if (!el || el.tagName !== 'IMG' || el.dataset.tried) return;
+    var src = el.getAttribute('src') || '';
+    var alt = src.indexOf('assets/img/') === 0 ? src.replace('assets/img/', 'img/') : (src.indexOf('img/') === 0 ? 'assets/' + src : null);
+    if (alt) { el.dataset.tried = '1'; el.src = alt; }
+  }, true);
+  function fixBroken() {
+    [].forEach.call(document.images, function (el) {
+      if (el.complete && el.naturalWidth === 0 && !el.dataset.tried) el.dispatchEvent(new Event('error'));
+    });
+  }
+  fixBroken(); window.addEventListener('load', fixBroken);
+
   // 圖片點一下放大，再點一下（或按任意鍵）關閉
   var zoom = document.createElement('div');
   zoom.id = 'zoom';
